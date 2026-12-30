@@ -1,3 +1,4 @@
+using Api;
 using System.Text.Json;
 using Npgsql;
 
@@ -24,3 +25,4 @@ app.MapPost("/compare", async (Comparison c) =>
 });
 
 app.Run();
+
