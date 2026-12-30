@@ -23,10 +23,11 @@ app.MapPost("/compare", async (Comparison c) =>
     save.Parameters.AddWithValue(JsonSerializer.Serialize(result));
     await save.ExecuteNonQueryAsync();
     return Results.Ok(result);
-});
+}).RequireAuthorization();
 
 app.MapAuth(db);
 app.Run();
+
 
 
 
