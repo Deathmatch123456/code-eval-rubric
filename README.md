@@ -2,6 +2,8 @@
 
 Score and compare two code answers against a weighted rubric.
 
+![The comparison page](screenshot.png)
+
 | Criterion | Weight |
 |---|---|
 | Correctness | 40% |
