@@ -13,13 +13,23 @@ Score and compare two code answers against a weighted rubric.
 Ratings are 1–5. A hard fail (code won’t run or has a serious security hole) caps the score at 2.
 
 ## Run
-    dotnet test
-    dotnet run --project Api
+Start the API:
 
-POST `/compare` with `{"a": {...ratings}, "b": {...ratings}}`.
+    dotnet run --project Api --urls http://localhost:5055
+
+In a second terminal, start the web page:
+
+    cd web
+    npm install
+    npm run dev
+
+Then open http://localhost:3000.
+
+## Test
+    dotnet test
 
 ## Roadmap
 - [x] Scoring engine, API and tests
-- [ ] Next.js comparison form
+- [x] Next.js comparison form
 - [ ] PostgreSQL storage
 - [ ] Live demo
