@@ -49,6 +49,8 @@ public static class Auth
             return Results.SignIn(new ClaimsPrincipal(identity), authenticationScheme: CookieAuthenticationDefaults.AuthenticationScheme);
         });
 
+        app.MapPost("/logout", () => Results.SignOut(authenticationSchemes: [CookieAuthenticationDefaults.AuthenticationScheme]));
         app.MapGet("/me", (ClaimsPrincipal user) => Results.Ok(user.Identity!.Name)).RequireAuthorization();
     }
 }
+

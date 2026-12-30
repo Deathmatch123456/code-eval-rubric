@@ -1,5 +1,6 @@
-"use client";
+﻿"use client";
 import { useState } from "react";
+import AuthPanel from "./AuthPanel";
 
 const criteria = [
   ["correctness", "Correctness (40%)"],
@@ -29,6 +30,7 @@ export default function Home() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(answers),
       });
+      if (res.status === 401) return setMessage("Please sign in first.");
       if (!res.ok) throw new Error();
       const r: { scoreA: number; scoreB: number; winner: string } = await res.json();
       const verdict = r.winner === "Tie" ? "It’s a tie" : `Answer ${r.winner} wins`;
@@ -43,6 +45,7 @@ export default function Home() {
     <main>
       <h1>Which code answer is better?</h1>
       <p>Rate each answer from 1 (poor) to 5 (excellent).</p>
+      <AuthPanel />
       <table>
         <thead><tr><th>Criterion</th><th>Answer A</th><th>Answer B</th></tr></thead>
         <tbody>
@@ -75,3 +78,4 @@ export default function Home() {
     </main>
   );
 }
+
