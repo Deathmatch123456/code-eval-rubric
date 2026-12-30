@@ -32,20 +32,21 @@ Then open http://localhost:3000.
 
 ## Roadmap
 - [x] Scoring engine, API and tests
-- [x] Next.js comparison form
+- [x] Next.js comparison form-
+- [ ]  [ ] PostgreSQL storage
+- [ ] Live demo
 
-# Tab 1 (the app):
+# The app
 
 cd C:\Users\HomePC\Downloads\code-eval-rubric-net11\code-eval-rubric
 dotnet run --project Api --urls http://localhost:5055
 
-Tab 2 (the website):
+The website
 
 cd C:\Users\HomePC\Downloads\code-eval-rubric-net11\code-eval-rubric\web
 npm.cmd run dev
 
 Then open localhost:3000.
 
-Take a photo of this or save it. If you want to put your latest code on GitHub, reply "next".
-- [ ] PostgreSQL storage
-- [ ] Live demo
+
+
