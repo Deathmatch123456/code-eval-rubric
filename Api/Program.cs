@@ -26,7 +26,9 @@ app.MapPost("/compare", async (Comparison c) =>
 }).RequireAuthorization();
 
 app.MapAuth(db);
+app.MapCheck();
 app.Run();
+
 
 
 

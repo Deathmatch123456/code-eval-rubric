@@ -9,3 +9,5 @@ jobs:
         with:
           dotnet-version: '11.0.x'
       - run: dotnet test Api.Tests
+
+      - run: python -m unittest discover Api/checker
