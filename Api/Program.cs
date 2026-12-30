@@ -8,6 +8,7 @@ var db = NpgsqlDataSource.Create(builder.Configuration.GetConnectionString("Db")
 await using (var create = db.CreateCommand("CREATE TABLE IF NOT EXISTS comparisons (id serial PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now(), ratings text NOT NULL, result text NOT NULL)"))
     await create.ExecuteNonQueryAsync();
 
+builder.AddAuth();
 var app = builder.Build();
 
 app.MapPost("/compare", async (Comparison c) =>
@@ -26,5 +27,6 @@ app.MapPost("/compare", async (Comparison c) =>
 
 app.MapAuth(db);
 app.Run();
+
 
 
