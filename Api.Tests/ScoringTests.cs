@@ -1,4 +1,4 @@
-using Api;
+﻿using Api;
 
 namespace Api.Tests;
 
@@ -19,4 +19,9 @@ public class ScoringTests
     [Fact]
     public void BetterAnswerWins() =>
         Assert.Equal("A", Scoring.Compare(new(Perfect, Perfect with { Correctness = 2 })).Winner);
+
+    [Fact]
+    public void EqualScoresAreDecidedByCorrectness() =>
+        Assert.Equal("B", Scoring.Compare(new(Perfect with { Correctness = 4 }, Perfect with { Security = 3 })).Winner);
 }
+
