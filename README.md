@@ -1,8 +1,21 @@
 # code-eval-rubric
 
-Score and compare two code answers against a weighted rubric.
+![Tests](https://github.com/Deathmatch123456/code-eval-rubric/actions/workflows/tests.yml/badge.svg)
 
-![The comparison page](screenshot.png)
+Compare two code answers against a weighted rubric, and check Python code for common problems.
+
+**Live demo:** https://web-danny-tech3.vercel.app/
+
+![The comparison page](docs/screenshot.png)
+
+## Features
+
+- Weighted scoring with tie-break rules
+- Python checker: syntax errors, `eval`/`exec`, bare `except`, mutable defaults, `== None` and hard-coded secrets (reads the code without running it)
+- Sign-up and sign-in with hashed passwords and cookies
+- Comparisons saved in Postgres (Neon)
+
+## Scoring
 
 | Criterion | Weight |
 |---|---|
@@ -12,61 +25,39 @@ Score and compare two code answers against a weighted rubric.
 | Efficiency | 15% |
 | Instruction following | 10% |
 
-Ratings are 1–5. A hard fail (code won’t run or has a serious security hole) caps the score at 2.
+Ratings are 1–5. A hard fail (code won’t run or has a serious security hole) caps the score at 2. Ties are broken by correctness, then security, then readability.
 
-## Run
-Start the API:
+## Built with
 
-    dotnet run --project Api --urls http://localhost:5055
+Next.js, TypeScript, C# (.NET 11), Python, PostgreSQL and GitHub Actions.
 
-In a second terminal, start the web page:
+## Run locally
 
-    cd web
-    npm install
-    npm run dev
+You need .NET 11, Node.js, Python and a Postgres database.
 
-Then open http://localhost:3000.
+1. Save your database connection string:
+
+       dotnet user-secrets init --project Api
+       dotnet user-secrets set "ConnectionStrings:Db" "YOUR_CONNECTION_STRING" --project Api
+
+2. Start the API:
+
+       dotnet run --project Api -- --environment Development --urls http://localhost:5055
+
+3. In a second terminal, start the website:
+
+       cd web
+       npm install
+       npm run dev
+
+4. Open http://localhost:3000.
 
 ## Test
-    dotnet test
 
-## Roadmap
-- [x] Scoring engine, API and tests
-- [x] Next.js comparison form-
-- [ ]  [ ] PostgreSQL storage
-- [ ] Live demo
+    dotnet test Api.Tests
+    python -m unittest discover Api/checker
 
-# The app
+## Next improvements
 
-cd C:\Users\HomePC\Downloads\code-eval-rubric-net11\code-eval-rubric
-dotnet run --project Api --urls http://localhost:5055
-
-The website
-
-cd C:\Users\HomePC\Downloads\code-eval-rubric-net11\code-eval-rubric\web
-npm.cmd run dev
-
-Then open localhost:3000.
-
-
-
-
-**Live demo:** https://web-danny-tech3.vercel.app/
-
-## Code Review Platform
-
-Compare two code answers using a weighted rubric.
-
-![Comparison screen](docs/screenshot.png)
-
-- Sign-up and sign-in with hashed passwords and cookies
-- Weighted scoring with tie-break rules
-- Results saved in Postgres (Neon)
-- Built with Next.js, TypeScript and C#
-- Automated tests with GitHub Actions
-
-### Run locally
-
-1. Save your database connection string as the user secret `ConnectionStrings:Db` for the `Api` project.
-2. Start the API: `dotnet run --project Api -- --environment Development --urls http://localhost:5055`
-3. In a second terminal: `cd web`, then `npm install` and `npm run dev`
+- Limit repeated sign-up and sign-in attempts
+- Show saved comparison history
