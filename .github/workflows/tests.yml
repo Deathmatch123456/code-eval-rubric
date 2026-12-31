@@ -11,7 +11,7 @@ jobs:
       - run: dotnet test Api.Tests
 
       - run: python -m unittest discover Api/checker
-      - run: g++ -std=c++17 -Wall -Wextra -Werror compare/compare.cpp -o compare-tool
+      - run: g++ -std=c++17 -Wall -Wextra -Werror Api/compare/compare.cpp -o compare-tool
       - run: |
           printf 'a\nb\n' > a.txt
           printf 'a\nc\n' > b.txt

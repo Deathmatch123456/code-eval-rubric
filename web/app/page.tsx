@@ -1,7 +1,8 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import AuthPanel from "./AuthPanel";
 import CodeChecker from "./CodeChecker";
+import CppCompare from "./CppCompare";
 
 const criteria = [
   ["correctness", "Correctness (40%)"],
@@ -77,6 +78,7 @@ export default function Home() {
       <button onClick={compare}>Compare answers</button>
       <output aria-live="polite">{message}</output>
       <CodeChecker />
+      <CppCompare />
     </main>
   );
 }
